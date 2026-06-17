@@ -5,3 +5,4 @@ demo/
 existing-project/
 .keystone-backup/
 *.js.map
+.claude/settings.local.json
