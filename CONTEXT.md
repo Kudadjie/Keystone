@@ -1,13 +1,13 @@
 # Context
 
-**Current Task:** All four prompts complete — Keystone v0 is fully implemented.
+**Current Task:** Connected repo to GitHub (Kudadjie/keystone) and ported Docent's generic methodology commands into the typescript-web blueprint.
 
 **Key Decisions:**
-- chalk downgraded v5→v4 (v5 is ESM-only, incompatible with Jest's CommonJS transform)
-- renderBlueprint gained skipExisting option so assimilate never clobbers existing files
-- merge.ts idempotency: second run finds and replaces the existing keystone block, not appends
+- Build now copies src/blueprints → dist/blueprints (cpSync); the compiled/published CLI was previously broken because tsc never emitted template files
+- Docent commands brought in (blueprints only, generic set): audit-memory, memory-cleanup, safe-commit, code-reviewer, test-engineer, ui-spec-writer — retargeted to tRPC/NextAuth/Handlebars invariants
+- ClaudeMap-coupled Docent commands intentionally excluded (depend on claudemap-runtime)
 
 **Next Steps:**
-- Add .keystone-backup/ to typescript-web blueprint's .gitignore (Prompt 04 requirement gap)
-- Consider npm publish / npx smoke test against a real Next.js project
-- Consider fastapi-py and cli-py blueprints (post-v0)
+- npm publish (dist packaging now verified working via dist smoke test)
+- fastapi-py / cli-py blueprints (detectStack already routes to them; dirs don't exist yet)
+- Consider dogfooding the new commands into Keystone's own .claude/
