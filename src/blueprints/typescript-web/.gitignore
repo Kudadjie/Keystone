@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Keystone backups
+.keystone-backup/
+
+# Misc
+.DS_Store
+*.log

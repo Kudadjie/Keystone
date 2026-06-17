@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tmp-test/
+demo/
+existing-project/
+.keystone-backup/
+*.js.map

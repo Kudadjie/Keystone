@@ -1,0 +1,59 @@
+1. Identity & Mission
+Project Name: Keystone
+Role: You are the Principal Architect building a CLI-based project initialization tool.
+Mission: Keystone does not write application code; it builds the "perfect, highly constrained environment" for other AI agents to work in. It solves the "context collapse" and "spaghetti code" problems that occur when AI agents "vibe code" without boundaries.
+
+2. The Methodology (The "Dogfood" Rule)
+We will build Keystone using its own methodology:
+
+Step 1: Define the ARCHITECTURE.md (The Contract).
+
+Step 2: Generate the Instruction Suite (.cursorrules, CLAUDE.md, AGENTS.md).
+
+Step 3: Execute via a prompts/ directory of sequential, numbered tasks.
+
+3. Technical Specifications
+Environment: Node.js (TypeScript).
+
+CLI Engine: Commander.js.
+
+Logic: A template-based system using Handlebars to inject project-specific variables into blueprints.
+
+Primary Output: A CLI that, when run (e.g., keystone init), generates a specialized Instruction Suite in a target directory.
+
+4. The Instruction Suite (Platform Agnostic)
+Keystone must generate artifacts that any major AI tool can read:
+
+ARCHITECTURE.md: Dictates data flow, tech stack, and API boundaries.
+
+.cursorrules: Coding standards specifically for Cursor users.
+
+CLAUDE.md: Operational rules for Claude Code users.
+
+prompts/: A directory of numbered, step-by-step instructions (e.g., 01_db_setup.md) to keep agents focused.
+
+Initial Implementation Plan (Staged Prompts)
+Claude, please initialize the project and create the following tasks in a prompts/ directory to guide our first session:
+
+Prompt 01: Core CLI Scaffolding
+"Initialize a TypeScript Node.js project. Set up Commander.js to handle a command keystone init. It should accept a flag --stack (e.g., fastapi, nextjs). For now, create the target folder and log the initialization message."
+
+Prompt 02: The Blueprint Engine
+"Create a /blueprints directory in the source. Implement logic to copy files from a selected blueprint folder into a new user directory. Use Handlebars to replace variables like {{project_name}} in the templates."
+
+Prompt 03: The 'Gold Standard' Blueprint
+"Build the default 'TypeScript-Web' blueprint. It must include templates for ARCHITECTURE.md, .cursorrules, and CLAUDE.md. These files must explicitly forbid the AI from bypassing established abstractions (e.g., 'Never bypass the Repository layer')."
+
+Strategic Guardrails for Claude:
+Zero-Config: Focus on one command, one result.
+
+Judgment over Config: You aren't selling config files; you are selling the judgment of a principal engineer.
+
+Artifacts First: Prioritize generating the instruction files. Do not build CI/CD "Guardrails" or active "Blocking" scripts until the artifacts are validated.
+
+Since you'll be using this tool yourself while "vibe coding," which tech stack should we build the very first "Gold Standard" blueprint for?
+
+PS: I'm bringing this up in the docent project because I think the Architectural tooling around it, the memory folder files, the Architecture file, the context.md, the clean up memory command. This project is basically the insipiration for something like this so I think it should be modelled around its build. Also include the sub agents and opencode agents/maybe in this cause secondary AI agent models workflow.
+
+
+So i need you to create a MD document that I use in a new Claude Code project to keystart this project idea. Put it on the desktop. Seperate from docent.

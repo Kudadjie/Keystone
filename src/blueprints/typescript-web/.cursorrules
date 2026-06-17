@@ -1,0 +1,30 @@
+# {{project_name}} — Cursor Rules
+
+## Do Not Bypass
+
+- **Do not bypass the tRPC router.** Never import `src/server/db.ts` in `src/app/` or `src/components/`. All database reads and writes go through `src/server/routers/`.
+- **Do not bypass NextAuth session checks.** Every tRPC procedure that touches user data must verify `ctx.session` before executing. Throw `UNAUTHORIZED` on missing or invalid session.
+- **Do not bypass TypeScript.** `as any` is banned without an explicit comment. Casting to `unknown` first and narrowing is always preferred.
+
+## Naming Conventions
+
+- Files: `kebab-case` for all source files. Example: `user-profile.tsx`, `get-user.ts`.
+- React components: `PascalCase`. Example: `UserProfile`, `NavBar`.
+- tRPC routers: `camelCase` module name + `Router` suffix. Example: `userRouter`, `postRouter`.
+- Prisma models: `PascalCase` singular. Example: `User`, `Post`.
+- Environment variables: `SCREAMING_SNAKE_CASE`. Example: `DATABASE_URL`, `NEXTAUTH_SECRET`.
+
+## Formatting
+
+- 2-space indentation. Single quotes. Trailing commas in multi-line structures.
+- Max line length: 100 characters.
+- No commented-out code in committed files.
+- Import order: Node built-ins → external packages → internal `src/` → relative paths.
+
+## React & Next.js
+
+- Prefer React Server Components. Only add `'use client'` when the component requires browser APIs or event handlers.
+- Never fetch data inside a Client Component — fetch in RSC, pass as props.
+- Co-locate component styles in the same file using Tailwind classes. No separate `.css` files per component.
+
+## Stack: {{stack}} | Project: {{project_name}}
